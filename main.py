@@ -39,6 +39,9 @@ def main() -> int:
               file=sys.stderr)
         return 1
     text.encode("utf-8")  # raises if not encodable as UTF-8
+    if text != ENTRY:
+        print("entry text drifted from the chosen line", file=sys.stderr)
+        return 1
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
